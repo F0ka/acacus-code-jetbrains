@@ -77,7 +77,7 @@ class GhBannerTest : BasePlatformTestCase() {
         // banner explains the wait instead of offering an action that would not help.
         assertTrue(edt { banner.isVisible })
         assertEquals(
-            "GitHub is rate limiting this token, so pull request badges may be out of date. Kilo retries automatically.",
+            "GitHub is rate limiting this token, so pull request badges may be out of date. Acacus retries automatically.",
             edt { banner.text },
         )
         assertNotNull(edt { links(banner).singleOrNull { it.text == "Learn more" } })
@@ -104,7 +104,7 @@ class GhBannerTest : BasePlatformTestCase() {
         assertTrue(edt { banner.isVisible })
         assertEquals(
             "gh did not answer in time, so pull request badges may be out of date. " +
-                "Kilo retries less often until it does.",
+                "Acacus retries less often until it does.",
             edt { banner.text },
         )
         assertTrue(edt { links(banner).none { it.text == "Authorize" } })
@@ -134,7 +134,7 @@ class GhBannerTest : BasePlatformTestCase() {
 
         val disable = edt { links(banner).single { it.text == "Turn off GitHub integration" } }
         assertEquals(
-            "Kilo stops running gh. You can turn this back on in Settings | Tools | Kilo Code | Integrations.",
+            "Acacus stops running gh. You can turn this back on in Settings | Tools | Acacus Code | Integrations.",
             edt { disable.toolTipText },
         )
 

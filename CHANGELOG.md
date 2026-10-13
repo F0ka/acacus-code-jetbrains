@@ -1,5 +1,20 @@
 # Changelog
 
+## [Unreleased]
+
+## [0.1.0] - 2026-10-13
+
+### Added
+
+- First Acacus Code build for JetBrains IDEs (PyCharm first), forked from the Kilo Code JetBrains plugin. Plugin id `ly.acacus.code`, vendor Acacus.
+- Sign in with an Acacus account (browser code flow), models and plan allowance from Acacus, requests through the Acacus gateway, billed against your Acacus plan.
+- Bundles the Acacus agent program for Windows, macOS (Apple silicon and Intel) and Linux x64.
+
+### Changed
+
+- No telemetry, no self-update, no Kilo cloud services.
+- Requires an IDE build 261 (2026.1) or newer.
+
 ## 7.9.0
 
 ### Minor Changes

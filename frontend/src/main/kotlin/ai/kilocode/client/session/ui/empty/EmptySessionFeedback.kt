@@ -124,10 +124,10 @@ internal class EmptySessionFeedback(
             XmlStringUtil.escapeString(KiloBundle.message("feedback.button"))
         )
 
-        private const val KILO_URL = "https://kilocode.ai"
-        private const val GITHUB_ISSUES_URL = "https://github.com/Kilo-Org/kilocode/issues/new/choose"
-        private const val DISCORD_URL = "https://kilo.ai/discord"
-        private const val SUPPORT_URL = "https://kilo.ai/support"
+        private const val KILO_URL = "https://acacus.ly"
+        private const val GITHUB_ISSUES_URL = "https://acacus.ly/contact"
+        private const val DISCORD_URL = "https://acacus.ly/contact"
+        private const val SUPPORT_URL = "https://acacus.ly/contact"
         private val DISCORD_ICON = IconLoader.getIcon("/icons/discord.svg", EmptySessionPanel::class.java)
     }
 }

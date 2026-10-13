@@ -44,7 +44,7 @@ import java.awt.BorderLayout
 import javax.swing.JPanel
 
 /** Registered id of the Kilo Code tool window (`kilo.jetbrains.frontend.xml`'s `<toolWindow id=...>`). */
-const val KILO_TOOL_WINDOW_ID = "Kilo Code"
+const val KILO_TOOL_WINDOW_ID = "Acacus Code"
 
 /**
  * Creates the Kilo Code tool window and delegates session content management.
@@ -131,7 +131,7 @@ internal class KiloToolWindowSetupService(
             agent.add(agentManagerPanel.component, BorderLayout.CENTER)
 
             toolWindow.setContentUiType(ToolWindowContentUiType.TABBED, null)
-            // Hide the "Kilo Code" id label in the header so only the content tabs remain.
+            // Hide the "Acacus Code" id label in the header so only the content tabs remain.
             toolWindow.component.putClientProperty(ToolWindowContentUi.HIDE_ID_LABEL, "true")
 
             val factory = ContentFactory.getInstance()

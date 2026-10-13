@@ -28,9 +28,9 @@ import java.awt.CardLayout
 import javax.swing.JComponent
 import javax.swing.JPanel
 
-internal const val DASHBOARD_URL = "https://app.kilo.ai/profile"
-internal const val TOP_UP_URL = "https://app.kilo.ai/credits"
-internal const val PASS_URL = "https://kilo.ai/pricing/kilo-pass"
+internal const val DASHBOARD_URL = "https://acacus.ly/platform"
+internal const val TOP_UP_URL = "https://acacus.ly/pricing"
+internal const val PASS_URL = "https://acacus.ly/pricing"
 
 internal val edt = Dispatchers.EDT + ModalityState.any().asContextElement()
 

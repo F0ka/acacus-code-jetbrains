@@ -15,12 +15,12 @@
         <customPasteProvider implementation="ai.kilocode.client.session.ui.prompt.PromptAttachmentPasteProvider"/>
         <customPasteProvider implementation="ai.kilocode.client.session.ui.prompt.PromptTextPasteProvider"/>
 
-        <notificationGroup id="Kilo Code"
+        <notificationGroup id="Acacus Code"
                            displayType="BALLOON"
                            bundle="messages.KiloBundle"
                            key="notification.group.kilo"/>
 
-        <toolWindow id="Kilo Code"
+        <toolWindow id="Acacus Code"
                     anchor="left"
                     icon="/icons/kilo.svg"
                     factoryClass="ai.kilocode.client.KiloToolWindowFactory"/>

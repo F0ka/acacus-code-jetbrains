@@ -61,9 +61,9 @@ internal object WorktreeDiagnosticsAction {
     private fun notify(project: Project?, type: NotificationType, title: String) {
         ApplicationManager.getApplication().invokeLater {
             val notification = NotificationGroupManager.getInstance()
-                .getNotificationGroup("Kilo Code")
+                .getNotificationGroup("Acacus Code")
                 ?.createNotification(title, "", type)
-                ?: Notification("Kilo Code", title, "", type)
+                ?: Notification("Acacus Code", title, "", type)
             notification.notify(project)
         }
     }

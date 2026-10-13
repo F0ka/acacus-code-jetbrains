@@ -2,7 +2,7 @@ package ai.kilocode.client.plugin
 
 /** Central place for kilo.ai/docs links so settings pages do not hardcode URLs. */
 object KiloDocs {
-    const val BASE = "https://kilo.ai/docs"
+    const val BASE = "https://acacus.ly/docs"
     const val AGENTS = "$BASE/customize/custom-modes"
     const val MCP = "$BASE/automate/mcp/overview"
     const val SKILLS = "$BASE/customize/skills"

@@ -555,9 +555,9 @@ class PromptPanelTest : BasePlatformTestCase() {
             editor.document.insertString(0, "hello")
         }
 
-        invokeComponentAction("Kilo Session Undo", editor)
+        invokeComponentAction("Acacus Session Undo", editor)
         assertEquals("", editor.document.text)
-        invokeComponentAction("Kilo Session Redo", editor)
+        invokeComponentAction("Acacus Session Redo", editor)
         assertEquals("hello", editor.document.text)
     }
 
@@ -1873,7 +1873,7 @@ class PromptPanelTest : BasePlatformTestCase() {
 
     private fun invokeCompletionAction(editor: Editor) {
         val action = ActionUtil.getActions(editor.contentComponent).first { item ->
-            item.templatePresentation.text == "Kilo Prompt Completion"
+            item.templatePresentation.text == "Acacus Prompt Completion"
         }
         val event = event(action, editor)
         ActionUtil.updateAction(action, event)
