@@ -81,26 +81,14 @@ val buildRepoCli = tasks.register<Exec>("buildRepoCli") {
     commandLine(bunPathProvider.get(), "run", "script/build.ts", "--single", "--skip-install")
 }
 
-fun platform(): String {
-    val os = System.getProperty("os.name").lowercase()
-    val name = when {
-        os.contains("mac") || os.contains("darwin") -> "darwin"
-        os.contains("linux") -> "linux"
-        os.contains("windows") -> "windows"
-        else -> throw GradleException("Unsupported OS: ${System.getProperty("os.name")}")
-    }
-    val arch = when (System.getProperty("os.arch").lowercase()) {
-        "aarch64", "arm64" -> "arm64"
-        "x86_64", "amd64" -> "x64"
-        else -> throw GradleException("Unsupported architecture: ${System.getProperty("os.arch")}")
-    }
-    return "$name-$arch"
-}
+// acacus: the plugin bundles the Acacus CLI (kilo-gateway switched to Acacus) for every platform.
+// The folder holds one cli-<os>-<arch>/ per platform, built from packages/opencode (same as the VS Code build).
+val cliDist = providers.gradleProperty("acacus.cli.dist")
+    .orElse(repoRootDir.dir("dist/@kilocode").asFile.absolutePath)
 
 val stageRepoCli = tasks.register<StageRepoCliTask>("stageRepoCli") {
-    description = "Stage the local repo CLI into backend resources"
-    val bin = repoRootDir.dir("dist/@kilocode/cli-${platform()}/bin")
-    this.bin.set(bin)
+    description = "Stage the Acacus CLI of every platform into backend resources"
+    dist.set(cliDist)
     archive.set(generatedCli.map { it.file("kilo-cli.zip") })
     outputs.upToDateWhen { false }
 }

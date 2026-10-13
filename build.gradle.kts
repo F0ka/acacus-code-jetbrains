@@ -94,10 +94,6 @@ val ver = override?.let(::checked) ?: prop?.let(::checked) ?: if (release) check
     tag ?: error("Missing JetBrains plugin version. Publish builds must set kilo.jetbrains.version or run from a jetbrains/v<version> tag."),
 ) else checked(tag ?: "0.0.0-dev")
 
-if (release && !pinned) error(
-    "kilo.cli.pinned=false is a dev-only mode and cannot be released. Set kilo.cli.pinned=true before a production/publish build."
-)
-
 val channel = providers.gradleProperty("kilo.channel").map { it.trim() }.orElse("default")
 val splitPort = providers.gradleProperty("kilo.splitModeServerPort").map(::port).orElse(0)
 val isolated = providers.gradleProperty("kilo.dev.storage.isolated").map { it.toBoolean() }.orElse(false)
@@ -147,7 +143,7 @@ changelog {
     header = provider { "[${version.get()}] - ${LocalDate.now()}" }
     unreleasedTerm = "[Unreleased]"
     keepUnreleasedSection = true
-    repositoryUrl = "https://github.com/Kilo-Org/kilocode"
+    repositoryUrl = "https://acacus.ly"
     groups = listOf("Added", "Changed", "Fixed", "Removed", "Security")
     combinePreReleases = false
 }
@@ -209,8 +205,8 @@ intellijPlatform {
     pluginInstallationTarget = PluginInstallationTarget.BOTH
 
     pluginConfiguration {
-        id = "ai.kilocode.jetbrains"
-        name = "Kilo Code"
+        id = "ly.acacus.code"
+        name = "Acacus Code"
         version = provider { ver }
         changeNotes = notes
 
@@ -219,8 +215,8 @@ intellijPlatform {
         }
 
         vendor {
-            name = "Kilo Code"
-            url = "https://kilo.ai"
+            name = "Acacus"
+            url = "https://acacus.ly"
         }
     }
 
@@ -245,6 +241,8 @@ intellijPlatform {
     pluginVerification {
         ides {
             create(IntelliJPlatformType.IntellijIdea, libs.versions.intellij.platform)
+            // acacus: the plugin is installed in PyCharm first, so verify against it as well
+            create(IntelliJPlatformType.PyCharm, libs.versions.intellij.platform)
         }
     }
 }

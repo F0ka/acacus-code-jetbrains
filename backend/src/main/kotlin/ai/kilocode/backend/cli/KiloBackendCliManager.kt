@@ -1,7 +1,6 @@
 package ai.kilocode.backend.cli
 
 import ai.kilocode.KiloPlugin
-import ai.kilocode.backend.dev.KiloDevMode
 import ai.kilocode.log.KiloLog
 import com.intellij.execution.process.OSProcessUtil
 import com.intellij.openapi.application.ApplicationInfo
@@ -603,8 +602,18 @@ internal fun buildKiloCliEnv(
     put("KILO_CLIENT", "jetbrains")
     put("KILO_ENABLE_QUESTION_TOOL", "true")
     put("KILO_PLATFORM", "jetbrains")
-    put("KILO_APP_NAME", "kilo-code")
-    put("KILO_TELEMETRY_LEVEL", if (KiloDevMode.enabled()) "off" else "all")
+    // acacus: same switches as the VS Code extension. Telemetry is off, and the agent makes no background
+    // calls to third parties (npm self-update, models.dev, presence websocket, sharing).
+    put("KILO_APP_NAME", "acacus-code")
+    put("KILO_TELEMETRY_LEVEL", "off")
+    put("KILO_DISABLE_AUTOUPDATE", "true")
+    put("KILO_DISABLE_MODELS_FETCH", "true")
+    put("KILO_DISABLE_PRESENCE", "1")
+    put("KILO_DISABLE_SHARE", "true")
+    // acacus: the shared agent board (two extra tools on every request) is not part of Acacus Code
+    put("KILO_EXPERIMENTAL_SHARED_AGENT_BOARD", "false")
+    // acacus: the gateway localizes its refusals (plan limits, sign-in) by Accept-Language
+    put("ACACUS_LANG", acacusLang())
     if (!KiloClaudeCompatSettings.get()) put("KILO_DISABLE_CLAUDE_CODE", "true")
     put("KILOCODE_FEATURE", "jetbrains-plugin")
     putIfAbsent("KILO_CONFIG_CONTENT", DEFAULT_CONFIG)
@@ -647,6 +656,9 @@ private fun ideEnv(log: KiloLog): Map<String, String> = buildMap {
         put("KILO_MACHINE_ID", machineId())
     }.onFailure { log.info("Could not read machine ID: ${it.message}") }
 }
+
+private fun acacusLang(): String =
+    if (java.util.Locale.getDefault().language.equals("ar", ignoreCase = true)) "ar" else "en"
 
 private fun machineId(): String {
     val file = File(PathManager.getSystemPath(), "kilo/machine-id")
