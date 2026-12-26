@@ -1,0 +1,49 @@
+Acacus Code
+Copyright (c) 2026 Acacus
+
+Acacus Code is a derivative work. It is built on the following open-source projects,
+whose copyright and licence notices are reproduced or referenced below. Their licence
+terms continue to apply to the code that originates from them.
+
+1. Kilo Code (https://github.com/Kilo-Org/kilocode), version 7.8.3
+   Copyright (c) 2026 Kilo Code
+   Licensed under the MIT License. See the LICENSE file.
+
+2. opencode (https://github.com/sst/opencode)
+   Copyright (c) 2025 opencode
+   Licensed under the MIT License. See the LICENSE file. Kilo Code is itself a fork of opencode;
+   the command-line agent runtime bundled with this extension derives from it.
+
+3. Continue (https://github.com/continuedev/continue)
+   Portions of the inline autocomplete code (src/services/autocomplete/continuedev) are
+   adapted from Continue and are licensed under the Apache License, Version 2.0.
+   See THIRD_PARTY_LICENSES/continue.txt.
+
+4. Bubblewrap and musl libc (bundled helper binaries)
+   Their licence texts are shipped in bin/licenses/.
+
+5. Bun (https://bun.sh), MIT. The command-line agent in bin/ is compiled with the Bun runtime,
+   which embeds JavaScriptCore (LGPL-2/BSD) and other components under the licences listed at
+   https://github.com/oven-sh/bun/blob/main/LICENSE.md
+
+6. Third-party npm packages bundled into the extension, the webviews and the command-line agent
+   (Solid, Shiki, KaTeX, Playwright Core, the Vercel AI SDK and others). Each keeps its own licence;
+   the name, version and licence of every direct dependency is listed in
+   THIRD_PARTY_LICENSES/bundled-packages.txt, and licence texts for Playwright Core and
+   chromium-bidi are in dist/licenses/. Attributions required by their licences:
+   - @vscode/codicons, Copyright (c) Microsoft Corporation, CC-BY-4.0 (icon font).
+   - KaTeX fonts, Copyright (c) Khan Academy and contributors, MIT / SIL OFL.
+   - tree-sitter grammars (tree-sitter-wasms), Unlicense.
+   - DOMPurify, Copyright (c) Cure53 and contributors, MPL-2.0 OR Apache-2.0.
+
+"Kilo", "Kilo Code", "Visual Studio Code" and "VS Code" are trademarks of their owners. Acacus Code is not
+affiliated with, endorsed by, or sponsored by Kilo Code, the opencode project or Microsoft.
+Third-party packages keep their own licences (see above).
+
+About this repository
+This repository holds the source of the JetBrains plugin only. Items 3 to 6 above describe the VS Code extension and
+the command-line agent program, which are not in this repository. Parts of this plugin with their own licence:
+   - frontend/src/main/kotlin/ai/kilocode/client/ui/ShimmerLabel.kt is adapted from the IntelliJ Platform,
+     Copyright 2000-2026 JetBrains s.r.o. and contributors, Apache License 2.0.
+   - gradlew, gradlew.bat and gradle/wrapper/gradle-wrapper.jar are from Gradle, Apache License 2.0.
+The licence text is in licenses/Apache-2.0.txt.
